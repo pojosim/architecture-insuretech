@@ -1,0 +1,13 @@
+# Альтернативный вариант с NodePort
+apiVersion: v1
+kind: Service
+metadata:
+  name: scaletestapp-svc
+spec:
+  type: NodePort
+  selector:
+    app: scaletestapp
+  ports:
+    - port: 80
+      targetPort: 8080
+      nodePort: 30080
